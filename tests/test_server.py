@@ -54,8 +54,10 @@ class _FakeMonumentenClient:
                 ),
                 "akte_gemeentelijk_monument": ["HYP4 78651/166", "HYP4 81354/077"],
                 "rijksmonument_voorbescherming": False,
-                "provinciaal_monument": False,
-                "provinciaal_monument_omschrijving": None,
+                "provinciaal_monument": True,
+                "provinciaal_monument_omschrijving": [
+                    "PM1-0001 Dwarshuisboerderij Rolde"
+                ],
             }
         }
 
@@ -165,7 +167,7 @@ async def test_get_monumental_status_unwraps_bag_id(
     assert result.structured_content["rijksmonument"] is True
     assert result.structured_content["rijksmonument_bron"] == ["RCE"]
     assert result.structured_content["provincie"] == "Zuid-Holland"
-    assert result.structured_content["provinciaal_monument"] is False
+    assert result.structured_content["provinciaal_monument"] is True
     assert result.structured_content["rijksmonument_voorbescherming"] is False
     assert result.structured_content["rijksbeschermd_gezicht_naam"] == [
         "Sint-Geertruid, Moerslag en Bruisterbosch"
@@ -173,6 +175,9 @@ async def test_get_monumental_status_unwraps_bag_id(
     assert result.structured_content["akte_gemeentelijk_monument"] == [
         "HYP4 78651/166",
         "HYP4 81354/077",
+    ]
+    assert result.structured_content["provinciaal_monument_omschrijving"] == [
+        "PM1-0001 Dwarshuisboerderij Rolde"
     ]
     assert "notitie" not in result.structured_content
 
@@ -197,7 +202,7 @@ async def test_get_monumental_status_without_provincie(
     assert result.structured_content is not None
     assert result.structured_content["rijksmonument"] is True
     assert result.structured_content["provincie"] is None
-    assert result.structured_content["provinciaal_monument"] is False
+    assert result.structured_content["provinciaal_monument"] is True
     assert "notitie" not in result.structured_content
 
 

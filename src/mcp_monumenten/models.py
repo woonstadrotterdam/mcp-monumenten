@@ -93,13 +93,18 @@ class MonumentalStatus(BaseModel):
     akte_gemeentelijk_monument: list[str] | None = Field(
         default=None,
         description=(
-            "Akten (documents in the public registers of the Kadaster) with the "
-            "municipal decision that designated the gemeentelijk monument, e.g. "
-            "'HYP4 79572/145', sorted alphabetically. The order says nothing about "
-            "the order of the decisions. An akte does not prove that this "
+            "Akten of the gemeentelijk monument, e.g. 'HYP4 79572/145'. An akte is "
+            "the document in the public registers of the Kadaster that registered "
+            "the restriction (grondslagcode GWA). It holds a copy of a municipal "
+            "decision, for example the voorbescherming or the aanwijzing. Sorted "
+            "alphabetically: the order says nothing about the order of the "
+            "decisions. The Kadaster registered decisions that existed on 1 April "
+            "2020 in 2020 or later, so the akte does not give the date of the "
+            "decision. If the registers hold more than one decision for one "
+            "restriction, only one akte is given. An akte does not prove that this "
             "verblijfsobject itself is the monument: if the protected area is a "
             "parcel, every verblijfsobject on it gets the akten of all monuments "
-            "on that parcel. A copy is available from the Kadaster with the form "
+            "on that parcel. Request a copy from the Kadaster with the form "
             "'Specifiek stuk opvragen'."
         ),
     )

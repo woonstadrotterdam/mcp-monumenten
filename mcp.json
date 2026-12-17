@@ -4,7 +4,7 @@
     "monumenten": {
       "type": "stdio",
       "command": "uvx",
-      "args": ["mcp-monumenten"]
+      "args": ["mcp-monumenten@latest"]
     }
   }
 }

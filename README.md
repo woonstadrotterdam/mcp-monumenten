@@ -36,11 +36,13 @@ Add to your AI assistant's MCP configuration:
   "mcpServers": {
     "monumenten": {
       "command": "uvx",
-      "args": ["mcp-monumenten"]
+      "args": ["mcp-monumenten@latest"]
     }
   }
 }
 ```
+
+The `@latest` suffix makes `uvx` check PyPI for a new version at each start. Without it, `uvx` keeps the version from the first run. If your configuration has no `@latest`, run `uvx mcp-monumenten@latest` one time to update.
 
 For local development:
 
@@ -66,7 +68,7 @@ Requires [uv](https://docs.astral.sh/uv/). Then:
 /plugin install monumenten@woonstad-rotterdam
 ```
 
-Or add the server directly: `claude mcp add monumenten -- uvx mcp-monumenten`.
+Or add the server directly: `claude mcp add monumenten -- uvx mcp-monumenten@latest`.
 
 ### OpenAI Codex plugin
 
@@ -140,7 +142,7 @@ The server handles Dutch address formats:
 ### Via uvx (Recommended)
 
 ```bash
-uvx mcp-monumenten
+uvx mcp-monumenten@latest
 ```
 
 ### Local Development

@@ -44,10 +44,15 @@ class _FakeMonumentenClient:
                 "rijksmonument_url": (
                     "https://monumentenregister.cultureelerfgoed.nl/monumenten/12345"
                 ),
-                "rijksbeschermd_gezicht": False,
-                "rijksbeschermd_gezicht_naam": None,
-                "gemeentelijk_monument": False,
-                "grondslag_gemeentelijk_monument": None,
+                "rijksbeschermd_gezicht": True,
+                "rijksbeschermd_gezicht_naam": [
+                    "Sint-Geertruid, Moerslag en Bruisterbosch"
+                ],
+                "gemeentelijk_monument": True,
+                "grondslag_gemeentelijk_monument": (
+                    "Gemeentewet: Aanwijzing gemeentelijk monument"
+                ),
+                "akte_gemeentelijk_monument": ["HYP4 78651/166", "HYP4 81354/077"],
                 "rijksmonument_voorbescherming": False,
                 "provinciaal_monument": False,
                 "provinciaal_monument_omschrijving": None,
@@ -162,6 +167,13 @@ async def test_get_monumental_status_unwraps_bag_id(
     assert result.structured_content["provincie"] == "Zuid-Holland"
     assert result.structured_content["provinciaal_monument"] is False
     assert result.structured_content["rijksmonument_voorbescherming"] is False
+    assert result.structured_content["rijksbeschermd_gezicht_naam"] == [
+        "Sint-Geertruid, Moerslag en Bruisterbosch"
+    ]
+    assert result.structured_content["akte_gemeentelijk_monument"] == [
+        "HYP4 78651/166",
+        "HYP4 81354/077",
+    ]
     assert "notitie" not in result.structured_content
 
 

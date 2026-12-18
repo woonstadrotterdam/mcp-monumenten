@@ -74,7 +74,13 @@ class MonumentalStatus(BaseModel):
             f"{_NULL_IS_UNDETERMINED}"
         ),
     )
-    rijksbeschermd_gezicht_naam: str | None = None
+    rijksbeschermd_gezicht_naam: list[str] | None = Field(
+        default=None,
+        description=(
+            "Names of the rijksbeschermde gezichten that contain the address. "
+            "A name can contain a comma."
+        ),
+    )
     gemeentelijk_monument: bool | None = Field(
         default=None,
         description=(
@@ -84,6 +90,24 @@ class MonumentalStatus(BaseModel):
         ),
     )
     grondslag_gemeentelijk_monument: str | None = None
+    akte_gemeentelijk_monument: list[str] | None = Field(
+        default=None,
+        description=(
+            "Akten of the gemeentelijk monument, e.g. 'HYP4 79572/145'. An akte is "
+            "the document in the public registers of the Kadaster that registered "
+            "the restriction (grondslagcode GWA). It holds a copy of a municipal "
+            "decision, for example the voorbescherming or the aanwijzing. Sorted "
+            "alphabetically: the order says nothing about the order of the "
+            "decisions. The Kadaster registered decisions that existed on 1 April "
+            "2020 in 2020 or later, so the akte does not give the date of the "
+            "decision. If the registers hold more than one decision for one "
+            "restriction, only one akte is given. An akte does not prove that this "
+            "verblijfsobject itself is the monument: if the protected area is a "
+            "parcel, every verblijfsobject on it gets the akten of all monuments "
+            "on that parcel. Request a copy from the Kadaster with the form "
+            "'Specifiek stuk opvragen'."
+        ),
+    )
     provinciaal_monument: bool | None = Field(
         default=None,
         description=(
@@ -94,10 +118,10 @@ class MonumentalStatus(BaseModel):
             "Do not report it as false."
         ),
     )
-    provinciaal_monument_omschrijving: str | None = Field(
+    provinciaal_monument_omschrijving: list[str] | None = Field(
         default=None,
         description=(
-            "Description of the provincial monument: number and name in Drenthe, "
-            "only the category in Noord-Holland."
+            "Descriptions of the provincial monuments that contain the address: "
+            "number and name in Drenthe, only the category in Noord-Holland."
         ),
     )
